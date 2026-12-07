@@ -35,6 +35,7 @@ export interface Program {
   description: string
   targetMinutes: number
   daysPerWeek: number
+  weekdays?: number[]
   sessions: SessionTemplate[]
 }
 
@@ -56,10 +57,13 @@ export interface ActiveWorkout {
   blockIndex: number
   setIndex: number
   results: SetResult[]
+  timer?: { mode: 'exercise' | 'rest'; endsAt: number }
 }
 
 export interface WorkoutLog {
   id: string
+  programId?: string
+  sessionId?: string
   programName: string
   sessionName: string
   startedAt: string

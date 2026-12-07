@@ -21,3 +21,38 @@
 .exercise-hero-art{max-width:520px;margin:17px auto 22px;box-shadow:0 12px 35px #0002}
 @media(max-width:760px){.session-art{margin-bottom:15px}.block-art .exercise-art{width:128px}.exercise-hero-art{margin:12px auto 18px}}
 .custom-photo-preview{width:180px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #465850}
+
+.week-planner{margin-top:16px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid #34413d;border-radius:12px;background:#1a2424}
+.week-planner>div:first-child{display:grid;gap:5px}
+.week-planner strong{color:#eaf2e9;font-size:17px}
+.week-planner small{color:#91a298;font-size:11px}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(34px,1fr));gap:7px;min-width:360px}
+.week-day{display:grid;justify-items:center;gap:3px;padding:7px 4px;border:1px solid #34403d;border-radius:8px;color:#8da097;font-size:10px;font-style:normal}
+.week-day strong{font-size:15px}
+.week-day i{height:11px;color:#d8f85a;font-style:normal;font-size:14px;line-height:11px}
+.week-day.planned{background:#d8f85a0e;border-color:#536633}
+.week-day.done{background:#d8f85a24;border-color:#d8f85a;color:#d8f85a}
+.week-day.today strong{color:#d8f85a}
+.weekday-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday-picker button{height:39px;border:1px solid #45514b;border-radius:7px;background:#202a29;color:#aab8ad;font-weight:800;cursor:pointer}
+.weekday-picker button.selected{border-color:#d8f85a;background:#d8f85a;color:#1c2619}
+.weekday-picker button:focus-visible,.week-day:focus-visible{outline:2px solid #d8f85a;outline-offset:2px}
+.progress-panel{margin-bottom:24px;padding:22px;border:1px solid #34413d;border-radius:12px;background:#1a2424}
+.progress-panel-heading{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.progress-panel-heading h2{margin:6px 0 0;font-size:22px}
+.progress-select{display:grid;gap:5px;color:#a8b8ac;font-size:11px;font-weight:700;min-width:210px}
+.progress-select select{background:#222e2b;color:#eaf2e9;border:1px solid #48574e;border-radius:7px;padding:10px}
+.progress-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.progress-summary>div{display:grid;grid-template-columns:20px 1fr;column-gap:8px;row-gap:3px;padding:14px;background:#111b1b;border:1px solid #30403b;border-radius:9px;color:#a8b8ac;font-size:11px}
+.progress-summary svg{color:#d8f85a}
+.progress-summary strong,.progress-summary small{grid-column:2}
+.progress-summary strong{font-size:17px;color:#f0f5e9}
+.progress-summary small{font-size:10px;color:#8fa198}
+.progress-chart{display:flex;align-items:end;gap:9px;height:135px;margin-top:22px;padding:0 6px;border-bottom:1px solid #46554a}
+.progress-bar-column{display:flex;flex:1;align-items:center;flex-direction:column;justify-content:end;gap:7px;height:100%;min-width:0}
+.progress-bar{display:block;width:min(100%,36px);min-height:8px;background:#d8f85a;border-radius:5px 5px 0 0;box-shadow:0 0 14px #d8f85a2c}
+.progress-bar-column small{font-size:9px;color:#9daea1;white-space:nowrap}
+.progress-note{margin:20px 0 0;color:#91a298;font-size:11px;line-height:1.5}
+.finish-early{border:0;background:transparent;color:#aebeb0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:11px;padding:8px}
+.finish-early:hover{color:#d8f85a}
+@media(max-width:760px){.week-planner{display:grid;padding:16px;gap:14px}.week-days{min-width:0;gap:4px}.week-day{padding:7px 1px}.progress-panel{padding:16px}.progress-panel-heading{display:grid}.progress-select{min-width:0;width:100%}.progress-summary strong{font-size:14px}}

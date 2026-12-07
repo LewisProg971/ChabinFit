@@ -38,6 +38,7 @@ export const starterProgram = (): Program => ({
   description: 'Trois séances de renforcement et de vélo, entièrement adaptables à ton rythme.',
   targetMinutes: 60,
   daysPerWeek: 3,
+  weekdays: [1, 3, 5],
   sessions: [
     session('Séance A', 'Corps entier · poussée', ['squat-goblet', 'push-up', 'row-dumbbell', 'plank', 'bike']),
     session('Séance B', 'Corps entier · jambes', ['rdl', 'floor-press', 'lunge', 'plank', 'bike']),
