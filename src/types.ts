@@ -8,6 +8,7 @@ export interface Exercise {
   equipment: Equipment
   description: string
   custom?: boolean
+  imageDataUrl?: string
 }
 
 export interface WorkoutBlock {

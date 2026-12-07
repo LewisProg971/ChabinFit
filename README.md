@@ -2,6 +2,8 @@
 
 PWA d'entraînement à domicile. Les programmes, séances, exercices et objectifs de durée sont modifiables. L'historique est conservé localement sur l'appareil via IndexedDB et peut être exporté en JSON.
 
+Les dix exercices fournis ont des photos réalistes dans `public/exercises/`, incluses dans le cache hors ligne. Une photo personnelle peut être ajoutée à un nouvel exercice depuis les réglages ; elle reste dans la base locale et dans les sauvegardes exportées.
+
 ## Développement
 
 ```bash
