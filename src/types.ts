@@ -73,6 +73,7 @@ export interface WorkoutLog {
 
 export interface AppData {
   schemaVersion: 1
+  catalogVersion?: number
   programs: Program[]
   exercises: Exercise[]
   logs: WorkoutLog[]

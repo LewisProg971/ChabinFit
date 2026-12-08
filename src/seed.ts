@@ -32,6 +32,52 @@ const session = (name: string, focus: string, exerciseIds: string[]): SessionTem
   blocks: exerciseIds.map(id => defaultBlock(id, starterExercises.find(item => item.id === id)?.kind ?? 'strength'))
 })
 
+const repriseBlock = (exerciseId: string, changes: Partial<WorkoutBlock> = {}): WorkoutBlock => ({
+  ...defaultBlock(exerciseId, starterExercises.find(item => item.id === exerciseId)?.kind ?? 'strength'),
+  ...changes
+})
+
+export const REPRISE_PROGRAM_ID = 'reprise-progressive-2j'
+
+export const repriseProgram = (): Program => ({
+  id: REPRISE_PROGRAM_ID,
+  name: 'Reprise progressive',
+  description: 'Deux séances corps entier de 45 min, avec haltères, tapis et vélo. Commence léger et adapte chaque série à ton niveau.',
+  targetMinutes: 45,
+  daysPerWeek: 2,
+  weekdays: [2, 5],
+  sessions: [
+    {
+      id: makeId(),
+      name: 'Séance A',
+      focus: 'Jambes, poussée, dos et vélo',
+      blocks: [
+        repriseBlock('bike', { seconds: 300, note: 'Échauffement tranquille. Tu dois pouvoir parler en pédalant.' }),
+        repriseBlock('squat-goblet', { sets: 2, reps: 10, restSeconds: 75, note: 'Choisis une charge légère et garde une amplitude confortable.' }),
+        repriseBlock('floor-press', { sets: 2, reps: 10, restSeconds: 75 }),
+        repriseBlock('row-dumbbell', { sets: 2, reps: 10, restSeconds: 75, note: 'Compte les répétitions de chaque côté.' }),
+        repriseBlock('plank', { seconds: 30 }),
+        repriseBlock('bike', { seconds: 720, note: 'Rythme régulier et confortable.' }),
+        repriseBlock('stretch', { seconds: 180, note: 'Termine par quelques mouvements doux, sans forcer.' })
+      ]
+    },
+    {
+      id: makeId(),
+      name: 'Séance B',
+      focus: 'Hanches, fentes, épaules et vélo',
+      blocks: [
+        repriseBlock('bike', { seconds: 300, note: 'Échauffement tranquille. Tu dois pouvoir parler en pédalant.' }),
+        repriseBlock('rdl', { sets: 2, reps: 10, restSeconds: 75 }),
+        repriseBlock('lunge', { sets: 2, reps: 8, restSeconds: 75, note: 'Huit répétitions de chaque côté. Sans haltères si nécessaire.' }),
+        repriseBlock('shoulder-press', { sets: 2, reps: 10, restSeconds: 75, note: 'Choisis une charge qui te laisse finir avec une bonne technique.' }),
+        repriseBlock('push-up', { sets: 2, reps: 8, restSeconds: 75, note: 'Sur les genoux ou les mains surélevées si nécessaire.' }),
+        repriseBlock('bike', { seconds: 720, note: 'Rythme régulier et confortable.' }),
+        repriseBlock('stretch', { seconds: 180, note: 'Termine par quelques mouvements doux, sans forcer.' })
+      ]
+    }
+  ]
+})
+
 export const starterProgram = (): Program => ({
   id: makeId(),
   name: 'Fondations maison',
@@ -48,5 +94,5 @@ export const starterProgram = (): Program => ({
 
 export const starterData = (): AppData => {
   const program = starterProgram()
-  return { schemaVersion: 1, programs: [program], exercises: starterExercises, logs: [], activeProgramId: program.id, activeWorkout: null }
+  return { schemaVersion: 1, catalogVersion: 2, programs: [program, repriseProgram()], exercises: starterExercises, logs: [], activeProgramId: program.id, activeWorkout: null }
 }
