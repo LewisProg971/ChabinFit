@@ -14,6 +14,14 @@ export const starterExercises: Exercise[] = [
   { id: 'stretch', name: 'Étirements libres', kind: 'mobility', equipment: 'Tapis', description: 'Prends le temps de relâcher les zones travaillées, sans forcer une amplitude douloureuse.' }
 ]
 
+export const armyExercises: Exercise[] = [
+  { id: 'army-run-in-place', name: 'Marche ou course sur place', kind: 'cardio', equipment: 'Sans matériel', description: 'Alterne une allure facile et une allure soutenue sans quitter ta pièce. Monte les genoux juste assez pour garder une foulée souple ; adapte l’intensité à ton souffle.' },
+  { id: 'army-wall-sit', name: 'Chaise contre un mur', kind: 'mobility', equipment: 'Sans matériel', description: 'Place le dos et les épaules contre un mur, pieds serrés et stables. Descends vers un angle proche de 90° aux hanches et aux genoux, bras croisés. Respire et arrête si la posture se dégrade.' },
+  { id: 'army-back-sweep', name: 'Balayage dorsal au sol', kind: 'strength', equipment: 'Sans matériel', description: 'Allongé sur le ventre au sol, lève légèrement les bras et fais-les glisser lentement de l’avant vers les hanches, omoplates rapprochées. Garde le cou neutre. Ce mouvement prépare le dos mais ne remplace pas des tractions.' },
+  { id: 'army-push-up', name: 'Pompes sans matériel', kind: 'strength', equipment: 'Sans matériel', description: 'Corps gainé, mains au sol sous les épaules, descends avec contrôle puis pousse. Pose les genoux au sol pour réduire la difficulté.' },
+  { id: 'army-plank', name: 'Gainage au sol', kind: 'mobility', equipment: 'Sans matériel', description: 'Sur les avant-bras et les pointes des pieds, garde le tronc aligné et respire. Pose les genoux au sol si nécessaire.' }
+]
+
 export const defaultBlock = (exerciseId: string, kind: ExerciseKind): WorkoutBlock => ({
   id: makeId(),
   exerciseId,
@@ -38,6 +46,54 @@ const repriseBlock = (exerciseId: string, changes: Partial<WorkoutBlock> = {}): 
 })
 
 export const REPRISE_PROGRAM_ID = 'reprise-progressive-2j'
+export const ARMY_PROGRAM_ID = 'prepa-armee-sans-materiel-3j'
+
+const armyBlock = (exerciseId: string, changes: Partial<WorkoutBlock> = {}): WorkoutBlock => ({
+  ...defaultBlock(exerciseId, armyExercises.find(item => item.id === exerciseId)?.kind ?? 'strength'),
+  ...changes
+})
+
+export const armyProgram = (): Program => ({
+  id: ARMY_PROGRAM_ID,
+  name: 'Prépa armée · sans matériel',
+  description: '3 séances à domicile pour le souffle, le dos et la chaise. Sans haltères, barre, tapis ni vélo. La course sur place ne reproduit pas le Luc Léger sur 20 m ; le travail au sol ne remplace pas les tractions ou le tirage à la poulie.',
+  targetMinutes: 35,
+  daysPerWeek: 3,
+  weekdays: [1, 3, 5],
+  sessions: [
+    {
+      id: makeId(), name: 'Souffle', focus: 'Intervalles pour préparer le Luc Léger',
+      blocks: [
+        armyBlock('army-run-in-place', { seconds: 300, note: 'Échauffement : marche puis petit trot à une allure facile.' }),
+        armyBlock('army-run-in-place', { sets: 8, seconds: 60, restSeconds: 60, note: 'Allure soutenue mais régulière. Marche pendant le repos. Commence par 5 séries si besoin ; ajoute une série quand tu les termines proprement.' }),
+        armyBlock('army-wall-sit', { sets: 3, seconds: 30, restSeconds: 75, note: 'Reste stable et mesure ton temps réel. Augmente de 5 à 10 secondes seulement quand tu maîtrises les trois séries.' }),
+        armyBlock('army-run-in-place', { seconds: 180, note: 'Retour au calme en marchant sur place.' })
+      ]
+    },
+    {
+      id: makeId(), name: 'Dos et force', focus: 'Préparation sans barre aux tractions',
+      blocks: [
+        armyBlock('army-run-in-place', { seconds: 300, note: 'Échauffement facile.' }),
+        armyBlock('army-back-sweep', { sets: 4, reps: 12, restSeconds: 75, note: 'Mouvement lent, omoplates serrées. Sans barre ni poulie, cet exercice ne mesure pas ta capacité aux tractions.' }),
+        armyBlock('army-push-up', { sets: 3, reps: 8, restSeconds: 90, note: 'Choisis la variante qui te laisse finir chaque série avec une technique propre.' }),
+        armyBlock('army-plank', { sets: 3, seconds: 30, restSeconds: 60 }),
+        armyBlock('army-wall-sit', { sets: 3, seconds: 35, restSeconds: 75 }),
+        armyBlock('army-run-in-place', { seconds: 180, note: 'Retour au calme, marche lente.' })
+      ]
+    },
+    {
+      id: makeId(), name: 'Mix épreuves', focus: 'Souffle, dos et chaise',
+      blocks: [
+        armyBlock('army-run-in-place', { seconds: 300, note: 'Échauffement facile.' }),
+        armyBlock('army-run-in-place', { sets: 6, seconds: 75, restSeconds: 60, note: 'Allure soutenue mais maîtrisée ; marche pendant le repos. Cela prépare l’endurance, sans simuler les bips ni les demi-tours du Luc Léger.' }),
+        armyBlock('army-back-sweep', { sets: 3, reps: 12, restSeconds: 75 }),
+        armyBlock('army-push-up', { sets: 2, reps: 8, restSeconds: 75 }),
+        armyBlock('army-wall-sit', { sets: 2, seconds: 45, restSeconds: 90, note: 'Après quelques semaines, compare ton meilleur temps, sans dépasser 240 secondes pour un essai type épreuve.' }),
+        armyBlock('army-run-in-place', { seconds: 180, note: 'Retour au calme en marchant sur place.' })
+      ]
+    }
+  ]
+})
 
 export const repriseProgram = (): Program => ({
   id: REPRISE_PROGRAM_ID,
@@ -94,5 +150,5 @@ export const starterProgram = (): Program => ({
 
 export const starterData = (): AppData => {
   const program = starterProgram()
-  return { schemaVersion: 1, catalogVersion: 2, programs: [program, repriseProgram()], exercises: starterExercises, logs: [], activeProgramId: program.id, activeWorkout: null }
+  return { schemaVersion: 1, catalogVersion: 3, programs: [program, repriseProgram(), armyProgram()], exercises: [...starterExercises, ...armyExercises], logs: [], activeProgramId: program.id, activeWorkout: null }
 }

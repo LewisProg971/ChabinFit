@@ -1,5 +1,5 @@
 import { openDB } from 'idb'
-import { REPRISE_PROGRAM_ID, repriseProgram, starterData } from './seed'
+import { ARMY_PROGRAM_ID, REPRISE_PROGRAM_ID, armyExercises, armyProgram, repriseProgram, starterData } from './seed'
 import type { AppData } from './types'
 
 const DB_NAME = 'chabinfit'
@@ -10,13 +10,20 @@ const database = openDB(DB_NAME, 1, {
 })
 
 function withCurrentCatalog(data: AppData): AppData {
-  if ((data.catalogVersion ?? 1) >= 2) return data
+  if ((data.catalogVersion ?? 1) >= 3) return data
+  const needsReprise = (data.catalogVersion ?? 1) < 2
   return {
     ...data,
-    catalogVersion: 2,
-    programs: data.programs.some(program => program.id === REPRISE_PROGRAM_ID)
-      ? data.programs
-      : [...data.programs, repriseProgram()]
+    catalogVersion: 3,
+    programs: [
+      ...data.programs,
+      ...(needsReprise && !data.programs.some(program => program.id === REPRISE_PROGRAM_ID) ? [repriseProgram()] : []),
+      ...(!data.programs.some(program => program.id === ARMY_PROGRAM_ID) ? [armyProgram()] : [])
+    ],
+    exercises: [
+      ...data.exercises,
+      ...armyExercises.filter(exercise => !data.exercises.some(existing => existing.id === exercise.id))
+    ]
   }
 }
 
